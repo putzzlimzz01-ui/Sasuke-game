@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Game Batu Gunting Kertas</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, sans-serif; text-align: center; background: #f2f2f7; padding: 20px; color: #1c1c1e; }
+    .card { background: white; padding: 24px; border-radius: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); max-width: 360px; margin: 40px auto 0; }
+    h2 { margin-top: 0; }
+    .btn-group { display: flex; justify-content: center; gap: 12px; margin: 20px 0; }
+    button { font-size: 32px; padding: 16px; border: none; border-radius: 12px; background: #e5e5ea; cursor: pointer; flex: 1; }
+    button:active { background: #d1d1d6; transform: scale(0.95); }
+    #result { margin-top: 20px; font-size: 18px; line-height: 1.5; font-weight: 600; min-height: 60px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Batu Gunting Kertas</h2>
+    <p>Pilih salah satu untuk melawan bot:</p>
+    <div class="btn-group">
+      <button onclick="play('✊')">✊</button>
+      <button onclick="play('✌️')">✌️</button>
+      <button onclick="play('✋')">✋</button>
+    </div>
+    <div id="result">Ketuk emoji di atas untuk mulai!</div>
+  </div>
+
+  <script>
+    function play(userChoice) {
+      const choices = ['✊', '✌️', '✋'];
+      const botChoice = choices[Math.floor(Math.random() * choices.length)];
+      let text = `Kamu: ${userChoice} vs Bot: ${botChoice}<br>`;
+
+      if (userChoice === botChoice) {
+        text += "<span style='color:#8e8e93;'>Seri! 🤝</span>";
+      } else if (
+        (userChoice === '✊' && botChoice === '✌️') ||
+        (userChoice === '✌️' && botChoice === '✋') ||
+        (userChoice === '✋' && botChoice === '✊')
+      ) {
+        text += "<span style='color:#34c759;'>Kamu Menang! 🎉</span>";
+      } else {
+        text += "<span style='color:#ff3b30;'>Kamu Kalah! 🤖</span>";
+      }
+      document.getElementById('result').innerHTML = text;
+    }
+  </script>
+</body>
+</html>
